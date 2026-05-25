@@ -13,9 +13,11 @@ The dataset files are deposited separately on Zenodo:
 
 > [Dataset Title]. Zenodo. DOI: [Zenodo DOI]
 
----
+
 
 ## Repository Structure
+
+```
 LoL-Ranked-Match-Dataset/
 │
 ├── 00_preprocessing/
@@ -50,10 +52,7 @@ LoL-Ranked-Match-Dataset/
 ├── README.md
 ├── requirements.txt
 └── .gitignore
-
-
-
----
+```
 
 ## Pipeline Overview
 
