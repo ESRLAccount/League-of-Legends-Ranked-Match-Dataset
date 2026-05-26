@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-file_path = "../0_Filter/Masterfile_withPingVisionMovementRank.csv"
+file_path = "../0_Filter/Masterfile_Match_Resume_withPingVisionMovementRank.csv"
 out_folder = "../1_Filter_1"
 os.makedirs(out_folder, exist_ok=True)
 filtered_csv = os.path.join(out_folder, "Masterfile_withPingVisionMovementRank_Filtered.csv")
