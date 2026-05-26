@@ -4,9 +4,9 @@ import os
 from collections import Counter
 
 
-input_file    = os.path.join("../2_Filter_1", "Matches_with_at_least_3_ranks_per_match.csv")
+input_file    = os.path.join("../2_Filter_1", "MasterFile_Match_Resume_Matches_with_at_least_3_ranks_per_match.csv")
 output_folder = "../3_Filter_1"
-final_output  = os.path.join(output_folder, "Master_File_with_Assigned_Ranks_and_Team_Averages_Filled.csv")
+final_output  = os.path.join(output_folder, "MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv")
 os.makedirs(output_folder, exist_ok=True)
 
 

@@ -262,7 +262,7 @@ def generate_heatmaps(
 
 
 generate_heatmaps(
-    match_data_path  = "../6_Join/Per_Minute_Data_Enriched_With_Ranks_and_Average_Scores.csv",
+    match_data_path  = "../6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv",
     rank_folder_path = "../4_Filter_1_RankWise_ALL_Compositions_WinLoss",
     output_folder    = "../7_Heatmaps_RankComparison"
 )

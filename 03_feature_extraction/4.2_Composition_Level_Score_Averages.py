@@ -7,7 +7,7 @@ import time
 start_time = time.time()
 
 
-main_file          = "../3_Filter_1/Master_File_with_Assigned_Ranks_and_Team_Averages_Filled.csv"
+main_file          = "../3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv"
 composition_folder = "../4_Filter_1_RankWise_ALL_Compositions_WinLoss"
 output_folder      = "../4_Filter_2_Composition_With_Average_Scores"
 os.makedirs(output_folder, exist_ok=True)

@@ -4,9 +4,9 @@ import re
 import pandas as pd
 
 
-master_file = "../3_Filter_1/Master_File_with_Assigned_Ranks_and_Team_Averages_Filled.csv"
+master_file = "../3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv"
 avg_folder  = "../4_Filter_2_Composition_With_Average_Scores"
-output_file = "../3_Filter_1/Master_File_Updated_with_Rank_Level_Average_Scores_Filled_.csv"
+output_file = "../3_Filter_1/MasterFile_Match_Resume_Updated_with_Rank_Level_Average_Scores_Filled.csv"
 
 # # LOAD MASTER FILE
 print("Loading master file...")

@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-input_file = "../1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank.csv"
+input_file = "../1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv"
 output_folder = "../2_Filter_1"
 output_csv = os.path.join(output_folder, "Matches_with_at_least_3_ranks_per_match.csv")
 output_txt = os.path.join(output_folder, "selected_team_row_ranges.txt")

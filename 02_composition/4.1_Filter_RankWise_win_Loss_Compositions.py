@@ -6,7 +6,7 @@ import time
 
 start_time = time.time()
 
-input_file    = os.path.join("../3_Filter_1", "Master_File_with_Assigned_Ranks_and_Team_Averages_Filled.csv")
+input_file    = os.path.join("../3_Filter_1", "MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv")
 output_folder = "../4_Filter_1_RankWise_ALL_Compositions_WinLoss"
 os.makedirs(output_folder, exist_ok=True)
 

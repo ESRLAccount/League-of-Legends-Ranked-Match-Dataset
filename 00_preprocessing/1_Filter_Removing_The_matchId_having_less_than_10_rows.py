@@ -4,7 +4,7 @@ import pandas as pd
 file_path = "../0_Filter/Masterfile_Match_Resume_withPingVisionMovementRank.csv"
 out_folder = "../1_Filter_1"
 os.makedirs(out_folder, exist_ok=True)
-filtered_csv = os.path.join(out_folder, "Masterfile_withPingVisionMovementRank_Filtered.csv")
+filtered_csv = os.path.join(out_folder, "Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv")
 removed_txt = os.path.join(out_folder, "removed_matches_less_than_10_rows.txt")
 
 

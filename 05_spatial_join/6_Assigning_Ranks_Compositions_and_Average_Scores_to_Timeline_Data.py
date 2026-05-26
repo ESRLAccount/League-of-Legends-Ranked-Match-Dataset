@@ -5,9 +5,9 @@ import pandas as pd
 os.makedirs("5_Join", exist_ok=True)
 
 
-file_timeline = r"../0_Filter/MatchTimeline_masterfile_PositionwithRolePhase2024.csv"
-file_master   = "../3_Filter_1/Master_File_Updated_with_Rank_Level_Average_Scores_Filled.csv"
-output_file   = "../6_Join/Per_Minute_Data_Enriched_With_Ranks_and_Average_Scores.csv"
+file_timeline = r"../0_Filter/Masterfile_MatchTimeline_PositionwithRolePhase2024.csv"
+file_master   = "../3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv"
+output_file   = "../6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv"
 report_file   = "../6_Join/matches_with_missing_anchor_data.csv"
 
 
