@@ -49,6 +49,9 @@ LoL-Ranked-Match-Dataset/
 ├── 06_heatmaps/
 │ └── 7.1_Plotting the Heatmaps_Rank_vs_Rank_Top3UID_Jungler_and_Utility(Support).py
 │
+├── 07_enriching_event_files/
+│ └── 8.1_Enriching_kills_events_files.py
+│
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -73,6 +76,7 @@ The scripts must be run strictly in the following order:
 | 11 | `04_analysis/5.4_...` | Generates formatted Excel tables of top 5 unique identifier average scores per rank |
 | 12 | `05_spatial_join/6_...` | Joins per-minute timeline positional data with the master file |
 | 13 | `06_heatmaps/7.1_...` | Generates rank-versus-rank spatial heatmaps for Jungle and Utility roles |
+| 14 | `07_enriching_event_files/8.1_...` | Enriches kills event files with ranks, unique identifiers, behaviour metrics, and match duration from the enriched master resume file |
 
 ---
 
@@ -88,11 +92,19 @@ The Zenodo deposit contains the following files:
 
 | File | Description |
 |------|-------------|
-| Master file | 56,398 rank-assigned matches, 10 rows per match, 142 columns including player identifiers, champion types, unique identifiers, performance scores, and match outcomes |
-| Timeline file | Per-minute player positions and lane assignments across match duration with X-Y map coordinates |
-| Event files (x6) | Timestamped champion kills, building kills, elite monster kills, special kills, and associated damage records with X-Y coordinates |
-| Composition aggregation files (x9) | One CSV per rank containing win and loss counts and average performance metric values per unique identifier |
-| Heatmap figures | Rank-versus-rank spatial positioning heatmaps for Jungle and Utility roles across early, mid, and late game phases of Challenger vs Gold, Grandmaster vs Platinum, and Master vs Emerald|
+| Master Match Resume file | The foundational match-level file containing all raw match data as collected from the Riot API, before any filtering or enrichment |
+| Master Timeline file | The foundational per-minute positional file containing player X-Y map coordinates, lane assignments, and movement data across match duration for all matches before any filtering or enrichment |
+| Master Match Resume — Filter 1 | Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
+| Master Match Resume — Filter 2 | Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
+| Master Match Resume — Enriched 1 | Filter 2 output enriched with assigned rank per match, champion composition unique identifiers per team, and team-level average scores for all five performance metrics (CVS, PS, TM, RS, SS) |
+| Master Match Resume — Enriched 2 | Enriched 1 output further enriched with rank-level win and loss benchmark average scores per composition, enabling direct win versus loss comparison within the file |
+| Rank-wise Composition Win-Loss files (x9) | One CSV per rank containing all observed champion compositions with their win and loss counts and total match frequencies |
+| Composition-level Average Score files (x9) | One CSV per rank containing win and loss average metric scores per composition, derived from the Enriched Master Match Resume files |
+| Feature Analysis Tables | Formatted Excel workbook with one sheet per rank showing win and loss match counts alongside average and percentage values for all five performance metrics for the top 5 unique identifiers per rank |
+| Master Timeline — Enriched | Master Timeline file joined with the Enriched Master Match Resume file, containing per-minute player positions enriched with assigned rank, unique identifier, and average metric scores for all 56,398 rank-assigned matches |
+| Event files (x6) | Timestamped champion kills, building kills, elite monster kills, special kills, and associated damage records with X-Y coordinates, stored in the Kills Events Data folder |
+| Enriched event files (x6) | Event files enriched with assigned ranks, champion composition unique identifiers, behaviour metrics, and match duration from the Enriched Master Match Resume file |
+| Heatmap figures | Rank-versus-rank spatial positioning heatmaps for Jungle and Utility roles across early, mid, and late game phases of Challenger vs Gold, Grandmaster vs Platinum, and Master vs Emerald |
 | Analysis figures | Win and loss composition charts and win-versus-loss comparison plots per rank |
 
 To use this code, download the data files from Zenodo
@@ -105,14 +117,17 @@ at the top of each script before running.
 
 Python 3.11
 
-Install all dependencies using:
-pip install -r requirements.txt
-
 ### Dependencies
+os
 pandas
 numpy
 matplotlib
+math
+time
+collections
 scipy
+gaussian_kde
+importlib
 openpyxl
 xlsxwriter
 
@@ -124,7 +139,7 @@ xlsxwriter
 1. Download the dataset files from Zenodo (DOI above)
 2. Place the data files in the input paths specified
    at the top of each script
-3. Install dependencies: `pip install -r requirements.txt`
+3. Install dependencies in your PyCharm environment
 4. Run scripts in the order listed in the
    Pipeline Overview table above
 
@@ -144,26 +159,31 @@ file sizes at any stage of the pipeline. The input file
 path is configured directly inside the script.
 
 **`1_Filter_Removing_The_matchId_having_less_than_10_rows.py`**
-Reads the raw master file and removes any match that does
-not have exactly 10 player rows, ensuring every retained
-match has complete data for both teams of five players.
-Saves a log file listing all removed match identifiers
-and their row counts.
+Reads the raw Master Match Resume file and removes any
+match that does not have exactly 10 player rows, ensuring
+every retained match has complete data for both teams of
+five players. Saves a log file listing all removed match
+identifiers and their row counts.
+
+> The raw kills event CSV files used in later stages are
+> stored in a subfolder named **Kills Events Data** within
+> the same input data directory used by this preprocessing
+> stage.
 
 ---
 
 ### 01_rank_assignment
 
 **`2_Filtering_Out_The_Matches_Having_Less_Than_Three_Ranks_Per_Match.py`**
-Processes matches in blocks of 10 rows and retains only
-those where the combined total of players across both
-teams with valid rank, level, and adjusted points data
-is at least 3. Saves retained matches as a CSV and their
-row ranges as a text file.
+Processes the Master Match Resume file in blocks of 10
+rows and retains only those matches where the combined
+total of players across both teams with valid rank, level,
+and adjusted points data is at least 3. Saves retained
+matches as a CSV and their row ranges as a text file.
 
 **`3_Rank_Composition_and_Team_Level_Average_Scores_Assignment.py`**
 Performs three operations in sequence on each team block
-of 10 rows:
+of 10 rows in the Master Match Resume file:
 
 - **Rank assignment:** Assigns a single deterministic rank
   to each match using the most frequent rank across all
@@ -188,13 +208,13 @@ of 10 rows:
 ### 02_composition
 
 **`4.1_Filter_RankWise_win_Loss_Compositions.py`**
-Groups all team compositions by assigned rank and counts
-the number of wins and losses for each unique identifier.
-Builds the unique identifier by alphabetically sorting
-champion type abbreviations for each team. Saves one CSV
-file per rank containing all composition win and loss
-frequencies, forming the input for all downstream
-analysis scripts.
+Groups all team compositions in the Master Match Resume
+file by assigned rank and counts the number of wins and
+losses for each unique identifier. Builds the unique
+identifier by alphabetically sorting champion type
+abbreviations for each team. Saves one CSV file per rank
+containing all composition win and loss frequencies,
+forming the input for all downstream analysis scripts.
 
 ---
 
@@ -210,12 +230,12 @@ side, sorted by win frequency in descending order.
 
 **`4.3_Assign_Rank_Level_Average_Scores_to_Master_File.py`**
 Joins the rank-level composition average scores back onto
-the master file, writing tier-level average score columns
-separately for winning and losing teams. Each team block
-receives only the columns corresponding to its outcome,
-leaving the opposing suffix columns as null, enabling
-direct win versus loss benchmark comparison within the
-master file.
+the Master Match Resume file, writing tier-level average
+score columns separately for winning and losing teams.
+Each team block receives only the columns corresponding
+to its outcome, leaving the opposing suffix columns as
+null, enabling direct win versus loss benchmark
+comparison within the Master Match Resume file.
 
 ---
 
@@ -255,16 +275,17 @@ loss differences.
 ### 05_spatial_join
 
 **`6_Assigning_Ranks_Compositions_and_Average_Scores_to_Timeline_Data.py`**
-Joins the per-minute timeline positional file with the
-master file using a chunked merge strategy to handle
+Joins the Master Timeline file with the Master Match
+Resume file using a chunked merge strategy to handle
 large file sizes efficiently. Filters joined rows to
 retain only those with valid rank and score data.
-Propagates team-level columns using an anchor correction
-step based on participant identifier, where participant
-identifier 1 serves as the Team 1 anchor and participant
-identifier 6 serves as the Team 2 anchor, ensuring all
-rows in each team block carry consistent team-level
-values.
+Propagates team-level columns from the Master Match
+Resume file using an anchor correction step based on
+participant identifier, where participant identifier 1
+serves as the Team 1 anchor and participant identifier 6
+serves as the Team 2 anchor, ensuring all rows in each
+team block of the Master Timeline file carry consistent
+team-level values.
 
 ---
 
@@ -273,15 +294,36 @@ values.
 **`7.1_Plotting the Heatmaps_Rank_vs_Rank_Top3UID_Jungler_and_Utility(Support).py`**
 Generates kernel density estimation spatial heatmaps
 comparing player positioning across rank pairs for the
-Jungle and Utility roles separately. Covers three rank
-pairs: Challenger versus Gold, Master versus Emerald,
-and Grandmaster versus Platinum. For each pair and each
-of the top 3 unique identifiers, produces winner density,
+Jungle and Utility roles separately, using the enriched
+Master Timeline file as input. Covers three rank pairs:
+Challenger versus Gold, Master versus Emerald, and
+Grandmaster versus Platinum. For each pair and each of
+the top 3 unique identifiers, produces winner density,
 loser density, and difference maps across early (0 to 10
 minutes), mid (11 to 20 minutes), and late (21 or more
 minutes) game phases. Difference maps use a fixed
 normalisation scale of negative 0.64 to positive 0.64
 to support direct cross-rank comparison.
+
+---
+
+### 07_enriching_event_files
+
+**`8.1_Enriching_kills_events_files.py`**
+Enriches each of the six kill event CSV files from the
+Kills Events Data folder with contextual information from
+the Master Match Resume file. For each event file, the
+script performs a chunked merge using match identifier
+and participant identifier (or killer identifier where
+available) to join assigned rank, champion type, unique
+identifier, all five behaviour metrics (Composite Vision
+Score, Ping Score, Total Movement, Rotation Score, Split
+Score), and match duration onto each event row. Match
+duration is reordered as the first column in the output
+for convenience. Enriched files are saved to a dedicated
+output folder, enabling event-level analyses that are
+stratified by rank and composition without requiring
+re-merging from the Master Match Resume file.
 
 ---
 
@@ -308,4 +350,4 @@ please cite both the paper and the dataset:
 ## Contact
 
 For questions regarding the code or dataset, please
-contact: bilal.majeed@ul.ie
+contact: [bilal.majeed@ul.ie](mailto:bilal.majeed@ul.ie)
