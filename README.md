@@ -91,22 +91,24 @@ on Zenodo:
 
 The Zenodo deposit contains the following files:
 
-| File | Description |
-|------|-------------|
-| Master Match Resume file | The foundational match-level file containing all raw match data as collected from the Riot API, before any filtering or enrichment |
-| Master Timeline file | The foundational per-minute positional file containing player X-Y map coordinates, lane assignments, and movement data across match duration for all matches before any filtering or enrichment |
-| Master Match Resume — Filter 1 | Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
-| Master Match Resume — Filter 2 | Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
-| Master Match Resume — Enriched 1 | Filter 2 output enriched with assigned rank per match, champion composition unique identifiers per team, and team-level average scores for all five performance metrics (CVS, PS, TM, RS, SS) |
-| Master Match Resume — Enriched 2 | Enriched 1 output further enriched with rank-level win and loss benchmark average scores per composition, enabling direct win versus loss comparison within the file |
-| Rank-wise Composition Win-Loss files (x9) | One CSV per rank containing all observed champion compositions with their win and loss counts and total match frequencies |
-| Composition-level Average Score files (x9) | One CSV per rank containing win and loss average metric scores per composition, derived from the Enriched Master Match Resume files |
-| Feature Analysis Tables | Formatted Excel workbook with one sheet per rank showing win and loss match counts alongside average and percentage values for all five performance metrics for the top 5 unique identifiers per rank |
-| Master Timeline — Enriched | Master Timeline file joined with the Enriched Master Match Resume file, containing per-minute player positions enriched with assigned rank, unique identifier, and average metric scores for all 56,398 rank-assigned matches |
-| Event files (x6) | Timestamped champion kills, building kills, elite monster kills, special kills, and associated damage records with X-Y coordinates, stored in the Kills Events Data folder |
-| Enriched event files (x6) | Event files enriched with assigned ranks, champion composition unique identifiers, behaviour metrics, and match duration from the Enriched Master Match Resume file |
-| Heatmap figures | Rank-versus-rank spatial positioning heatmaps for Jungle and Utility roles across early, mid, and late game phases of Challenger vs Gold, Grandmaster vs Platinum, and Master vs Emerald |
-| Analysis figures | Win and loss composition charts and win-versus-loss comparison plots per rank |
+| File and Folder | Description |
+|-----------------|-------------|
+| Master Match Resume file 	
+[Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational match-level file containing all raw match data as collected from the Riot API, before any filtering or enrichment |
+| Master Timeline file 	
+[Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational per-minute positional file containing player X-Y map coordinates, lane assignments, and movement data across match duration for all matches before any filtering or enrichment |
+| Master Match Resume — Filter 1 [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)| Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
+| Master Match Resume — Filter 2 [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)| Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
+| Master Match Resume — Enriched 1 [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Filter 2 output enriched with assigned rank per match, champion composition unique identifiers per team, and team-level average scores for all five performance metrics (CVS, PS, TM, RS, SS) |
+| Master Match Resume — Enriched 2 [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Enriched 1 output further enriched with rank-level win and loss benchmark average scores per composition, enabling direct win versus loss comparison within the file |
+| Rank-wise Composition Win-Loss files (x9) [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/4_Filter_1_RankWise_ALL_Compositions_WinLoss.zip/content)| One CSV per rank containing all observed champion compositions with their win and loss counts and total match frequencies |
+| Composition-level Average Score files (x9) [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/4_Filter_2_Composition_With_Average_Scores.zip/content)| One CSV per rank containing win and loss average metric scores per composition, derived from the Enriched Master Match Resume files |
+| Feature Analysis Tables [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores.zip/content)| Formatted Excel workbook with one sheet per rank showing win and loss match counts alongside average and percentage values for all five performance metrics for the top 5 unique identifiers per rank |
+| Master Timeline — Enriched [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/6_Join.zip/content)| Master Timeline file joined with the Enriched Master Match Resume file, containing per-minute player positions enriched with assigned rank, unique identifier, and average metric scores for all 56,398 rank-assigned matches |
+| Event files (x6) [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content)| Timestamped champion kills, building kills, elite monster kills, special kills, and associated damage records with X-Y coordinates, stored in the Kills Events Data folder |
+| Enriched event files (x6) [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/8_Kills%20Events%20Data%20Enriched.zip/content)| Event files enriched with assigned ranks, champion composition unique identifiers, behaviour metrics, and match duration from the Enriched Master Match Resume file |
+| Heatmap figures [Zipped Folder] (https://zenodo.org/api/records/20429836/draft/files/7_Heatmaps_RankComparison.zip/content)| Rank-versus-rank spatial positioning heatmaps for Jungle and Utility roles across early, mid, and late game phases of Challenger vs Gold, Grandmaster vs Platinum, and Master vs Emerald |
+| Analysis figures [Zipped Folder1] (https://zenodo.org/api/records/20429836/draft/files/5.1_Drawing_Champion_Composition_Win.zip/content) [Folder2] (https://zenodo.org/api/records/20429836/draft/files/5.2_Drawing_Champion_Composition_Loss.zip/content) [Folder3] (https://zenodo.org/api/records/20429836/draft/files/5.3_Drawing%20Champion%20Composition_Winning_vs_Losing_+_percentages.zip/content) | Win and loss composition charts and win-versus-loss comparison plots per rank |
 
 To use this code, download the data files from Zenodo
 and place them in the correct input paths as specified
@@ -119,18 +121,18 @@ at the top of each script before running.
 Python 3.11
 
 ### Dependencies
-os
-pandas
-numpy
-matplotlib
-math
-time
-collections
-scipy
-gaussian_kde
-importlib
-openpyxl
-xlsxwriter
+> os
+> pandas
+> numpy
+> matplotlib
+> math
+> time
+> collections
+> scipy
+> gaussian_kde
+> importlib
+> openpyxl
+> xlsxwriter
 
 
 ---
