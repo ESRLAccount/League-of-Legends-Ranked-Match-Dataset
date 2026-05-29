@@ -93,12 +93,14 @@ The Zenodo deposit contains the following files:
 
 | File and Folder | Description |
 |-----------------|-------------|
-| Master Match Resume file 	
+| Master Match Resume file 
 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational match-level file containing all raw match data as collected from the Riot API, before any filtering or enrichment |
-| Master Timeline file 	
+| Master Timeline file 
 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational per-minute positional file containing player X-Y map coordinates, lane assignments, and movement data across match duration for all matches before any filtering or enrichment |
-| Master Match Resume — Filter 1 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)| Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
-| Master Match Resume — Filter 2 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)| Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
+| Master Match Resume — Filter 1 
+[Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)| Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
+| Master Match Resume — Filter 2 
+[Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)| Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
 | Master Match Resume — Enriched 1 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Filter 2 output enriched with assigned rank per match, champion composition unique identifiers per team, and team-level average scores for all five performance metrics (CVS, PS, TM, RS, SS) |
 | Master Match Resume — Enriched 2 [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Enriched 1 output further enriched with rank-level win and loss benchmark average scores per composition, enabling direct win versus loss comparison within the file |
 | Rank-wise Composition Win-Loss files (x9) [Zipped Folder](https://zenodo.org/api/records/20429836/draft/files/4_Filter_1_RankWise_ALL_Compositions_WinLoss.zip/content)| One CSV per rank containing all observed champion compositions with their win and loss counts and total match frequencies |
