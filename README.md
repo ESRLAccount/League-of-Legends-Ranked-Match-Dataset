@@ -7,11 +7,11 @@ feature extraction scripts, composition analysis, and
 spatial heatmap generation code for the League of Legends
 ranked match dataset described in:
 
-> [Paper Title]. Scientific Data, [Year]. DOI: [Paper DOI]
+> (Paper Citation with DOI will go here).
 
 The dataset files are deposited separately on Zenodo:
 
-> [Dataset Title]. Zenodo. DOI: [Zenodo DOI]
+> League of Legends Ranked Match Dataset [https://doi.org/10.5281/zenodo.20429836]
 
 
 
@@ -86,7 +86,8 @@ The dataset files are not stored in this repository due
 to size constraints. All data files are publicly available
 on Zenodo:
 
-**DOI:** https://doi.org/[YOUR ZENODO DOI]
+**Title:** League of Legends Ranked Match Dataset 
+**DOI:** https://doi.org/10.5281/zenodo.20429836
 
 The Zenodo deposit contains the following files:
 
