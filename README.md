@@ -11,8 +11,8 @@ ranked match dataset described in:
 
 The dataset files are deposited separately on Zenodo:
 
-**Title:** League of Legends Ranked Match Dataset 
-**DOI:** https://doi.org/10.5281/zenodo.20429836
+> **Title:** League of Legends Ranked Match Dataset 
+> **DOI:** https://doi.org/10.5281/zenodo.20429836
 
 ## Repository Structure
 
@@ -85,8 +85,8 @@ The dataset files are not stored in this repository due
 to size constraints. All data files are publicly available
 on Zenodo:
 
-**Title:** League of Legends Ranked Match Dataset 
-**DOI:** https://doi.org/10.5281/zenodo.20429836
+> **Title:** League of Legends Ranked Match Dataset 
+> **DOI:** https://doi.org/10.5281/zenodo.20429836
 
 The Zenodo deposit contains all data in one single folder [LoL Base and Enriched Data](https://zenodo.org/api/records/20429836/draft/files/LoL%20Base%20and%20Enriched%20Data.zip/content)
 
@@ -352,8 +352,8 @@ please cite both the paper and the dataset:
 [paper citation]
 
 **Dataset:**
-**Title:** League of Legends Ranked Match Dataset 
-**DOI:** https://doi.org/10.5281/zenodo.20429836
+> **Title:** League of Legends Ranked Match Dataset 
+> **DOI:** https://doi.org/10.5281/zenodo.20429836
 
 ---
 
