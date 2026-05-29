@@ -88,9 +88,13 @@ on Zenodo:
 > **Title:** League of Legends Ranked Match Dataset 
 > **DOI:** https://doi.org/10.5281/zenodo.20429836
 
-The Zenodo deposit contains all data in one single folder [LoL Base and Enriched Data](https://zenodo.org/api/records/20429836/draft/files/LoL%20Base%20and%20Enriched%20Data.zip/content)
+The Zenodo deposit contains two zipped folders:
 
-The Zenodo deposit also contains the following files in the respective separate folders:
+[Final Output Data]() includes the final output files, which are generated as a result of the complete data processing pipeline presented in this work using the codes of this Git repository.  
+
+Whether on the other end, [LoL Base and Enriched Data]() contains input datasets and step-by-step all data processed in one single folder. 
+
+This Zenodo deposit also contains the following files in the respective separate sub-folders:
 
 | File and Folder | Description |
 |-----------------|-------------|
@@ -166,7 +170,7 @@ match that does not have exactly 10 player rows, ensuring
 every retained match has complete data for both teams of
 five players. Saves a log file listing all removed match
 identifiers and their row counts.
-Output is saved in [1_Filter_1](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)
+Output of this step is saved in the subfolder "1_Filter_1" in the folder [](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content) (all subfolders associated with the outputs of the next all scripts are also under the same parent folder).
 
 > The raw kills event CSV files used in later stages are
 > stored in a subfolder named **Kills Events Data** within
