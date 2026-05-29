@@ -11,9 +11,8 @@ ranked match dataset described in:
 
 The dataset files are deposited separately on Zenodo:
 
-> League of Legends Ranked Match Dataset [https://doi.org/10.5281/zenodo.20429836]
-
-
+**Title:** League of Legends Ranked Match Dataset 
+**DOI:** https://doi.org/10.5281/zenodo.20429836
 
 ## Repository Structure
 
@@ -89,7 +88,9 @@ on Zenodo:
 **Title:** League of Legends Ranked Match Dataset 
 **DOI:** https://doi.org/10.5281/zenodo.20429836
 
-The Zenodo deposit contains the following files:
+The Zenodo deposit contains all data in one single folder [LoL Base and Enriched Data](https://zenodo.org/api/records/20429836/draft/files/LoL%20Base%20and%20Enriched%20Data.zip/content)
+
+The Zenodo deposit also contains the following files in the respective separate folders:
 
 | File and Folder | Description |
 |-----------------|-------------|
@@ -165,6 +166,7 @@ match that does not have exactly 10 player rows, ensuring
 every retained match has complete data for both teams of
 five players. Saves a log file listing all removed match
 identifiers and their row counts.
+Output is saved in [1_Filter_1](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)
 
 > The raw kills event CSV files used in later stages are
 > stored in a subfolder named **Kills Events Data** within
@@ -181,6 +183,7 @@ rows and retains only those matches where the combined
 total of players across both teams with valid rank, level,
 and adjusted points data is at least 3. Saves retained
 matches as a CSV and their row ranges as a text file.
+Output is saved in [2_Filter_1](https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)
 
 **`3_Rank_Composition_and_Team_Level_Average_Scores_Assignment.py`**
 Performs three operations in sequence on each team block
@@ -204,6 +207,8 @@ of 10 rows in the Master Match Resume file:
   players in each team block and broadcasts the result
   across all five rows of that team.
 
+Output is saved in [3_Filter_1](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)
+
 ---
 
 ### 02_composition
@@ -216,6 +221,7 @@ identifier by alphabetically sorting champion type
 abbreviations for each team. Saves one CSV file per rank
 containing all composition win and loss frequencies,
 forming the input for all downstream analysis scripts.
+Output is saved in [4_Filter_1_RankWise_ALL_Compositions_WinLoss](https://zenodo.org/api/records/20429836/draft/files/4_Filter_1_RankWise_ALL_Compositions_WinLoss.zip/content)
 
 ---
 
@@ -228,6 +234,7 @@ metrics: Composite Vision Score, Ping Score, Total
 Movement, Rotation Score, and Split Score. Saves one
 CSV per rank with win and loss average columns side by
 side, sorted by win frequency in descending order.
+Output is saved in [4_Filter_2_Composition_With_Average_Scores](https://zenodo.org/api/records/20429836/draft/files/4_Filter_2_Composition_With_Average_Scores.zip/content)
 
 **`4.3_Assign_Rank_Level_Average_Scores_to_Master_File.py`**
 Joins the rank-level composition average scores back onto
@@ -237,6 +244,7 @@ Each team block receives only the columns corresponding
 to its outcome, leaving the opposing suffix columns as
 null, enabling direct win versus loss benchmark
 comparison within the Master Match Resume file.
+Output is saved in [3_Filter_1](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)
 
 ---
 
@@ -249,11 +257,13 @@ a stacked champion type bar chart showing composition
 counts, an absolute win rate chart, and a win share
 distribution chart showing each composition's percentage
 of total wins.
+Output is saved in [5.1_Drawing_Champion_Composition_Win](https://zenodo.org/api/records/20429836/draft/files/5.1_Drawing_Champion_Composition_Win.zip/content)
 
 **`5.2_Drawing Champion Composition_Losing.py`**
 Same as 5.1 but for the top 10 losing compositions,
 producing stacked champion type bar, absolute loss rate,
 and loss share distribution charts per rank.
+Output is saved in [5.2_Drawing_Champion_Composition_Loss](https://zenodo.org/api/records/20429836/draft/files/5.2_Drawing_Champion_Composition_Loss.zip/content)
 
 **`5.3_Drawing Champion Composition_win vs lose.py`**
 Combines the top 5 winning and top 5 losing compositions
@@ -261,6 +271,7 @@ per rank into a single side-by-side grouped bar chart.
 Match counts and win or loss percentages are annotated
 inside each bar, providing a direct visual comparison of
 the most frequently winning and losing compositions.
+Output is saved in [5.3_Drawing Champion Composition_Winning_vs_Losing_+_percentages](https://zenodo.org/api/records/20429836/draft/files/5.3_Drawing%20Champion%20Composition_Winning_vs_Losing_+_percentages.zip/content)
 
 **`5.4_Drawing_Tables_Avg_of_Averages.py`**
 Generates a formatted Excel workbook with one worksheet
@@ -270,6 +281,7 @@ alongside average and percentage values for all five
 performance metrics for both winning and losing teams.
 Values in red indicate the most pronounced win versus
 loss differences.
+Output is saved in [5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores](https://zenodo.org/api/records/20429836/draft/files/5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores.zip/content)
 
 ---
 
@@ -287,6 +299,7 @@ serves as the Team 1 anchor and participant identifier 6
 serves as the Team 2 anchor, ensuring all rows in each
 team block of the Master Timeline file carry consistent
 team-level values.
+Output is saved in [6_Join](https://zenodo.org/api/records/20429836/draft/files/6_Join.zip/content)
 
 ---
 
@@ -305,6 +318,7 @@ minutes), mid (11 to 20 minutes), and late (21 or more
 minutes) game phases. Difference maps use a fixed
 normalisation scale of negative 0.64 to positive 0.64
 to support direct cross-rank comparison.
+Output is saved in [7_Heatmaps_RankComparison](https://zenodo.org/api/records/20429836/draft/files/7_Heatmaps_RankComparison.zip/content)
 
 ---
 
@@ -325,6 +339,7 @@ for convenience. Enriched files are saved to a dedicated
 output folder, enabling event-level analyses that are
 stratified by rank and composition without requiring
 re-merging from the Master Match Resume file.
+Output is saved in [8_Kills Events Data Enriched](https://zenodo.org/api/records/20429836/draft/files/8_Kills%20Events%20Data%20Enriched.zip/content)
 
 ---
 
@@ -334,10 +349,11 @@ If you use this code or dataset in your research,
 please cite both the paper and the dataset:
 
 **Paper:**
-[Full citation in Nature format — to be added upon publication]
+[paper citation]
 
 **Dataset:**
-[Full Zenodo citation — to be added upon deposit]
+**Title:** League of Legends Ranked Match Dataset 
+**DOI:** https://doi.org/10.5281/zenodo.20429836
 
 ---
 
