@@ -153,7 +153,7 @@ five players. Saves a log file listing all removed match
 identifiers and their row counts.
 
 Output of this step is saved in the file:
-**1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv**
+**`1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv`**
 
 > The raw kills event CSV files used in later stages are
 > stored in a subfolder named **Kills Events Data** within
@@ -172,7 +172,7 @@ and adjusted points data is at least 3. Saves retained
 matches as a CSV and their row ranges as a text file.
 
 Output of this step is saved in the file:
-**2_Filter_1/Matches_with_at_least_3_ranks_per_match.csv**
+**`2_Filter_1/Matches_with_at_least_3_ranks_per_match.csv`**
 
 **`3_Rank_Composition_and_Team_Level_Average_Scores_Assignment.py`**
 Performs three operations in sequence on each team block
@@ -197,7 +197,7 @@ of 10 rows in the Master Match Resume file:
   across all five rows of that team.
 
 Output of this step is saved in the file:
-**3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv**
+**`3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv`**
 
 ---
 
@@ -213,7 +213,7 @@ containing all composition win and loss frequencies,
 forming the input for all downstream analysis scripts.
 
 Output of this step is saved in the file:
-**4_Filter_1_RankWise_ALL_Compositions_WinLoss/xxx_ALL_compositions_win_loss.csv** (has the rank name at the place of xxx)
+**`4_Filter_1_RankWise_ALL_Compositions_WinLoss/xxx_ALL_compositions_win_loss.csv`** (has the rank name at the place of xxx)
 
 ---
 
@@ -227,7 +227,7 @@ Movement, Rotation Score, and Split Score. Saves one
 CSV per rank with win and loss average columns side by
 side, sorted by win frequency in descending order.
 Output of this step is saved in the file:
-**4_Filter_2_Composition_With_Average_Scores/xxx_composition_score_averages.csv** (has the rank name at the place of xxx) 
+**`4_Filter_2_Composition_With_Average_Scores/xxx_composition_score_averages.csv`** (has the rank name at the place of xxx) 
 
 **`4.3_Assign_Rank_Level_Average_Scores_to_Master_File.py`**
 Joins the rank-level composition average scores back onto
@@ -239,7 +239,7 @@ null, enabling direct win versus loss benchmark
 comparison within the Master Match Resume file.
 
 Output of this step is saved in the file:
-**3_Filter_1/MasterFile_Match_Resume_Updated_with_Rank_Level_Average_Scores_Filled.csv**
+**`3_Filter_1/MasterFile_Match_Resume_Updated_with_Rank_Level_Average_Scores_Filled.csv`**
 
 ---
 
@@ -254,7 +254,7 @@ distribution chart showing each composition's percentage
 of total wins.
 
 Output of this step is saved in the folder:
-**5.1_Drawing_Champion_Composition_Win**
+**`5.1_Drawing_Champion_Composition_Win`**
 
 **`5.2_Drawing Champion Composition_Losing.py`**
 Same as 5.1 but for the top 10 losing compositions,
@@ -262,7 +262,7 @@ producing stacked champion type bar, absolute loss rate,
 and loss share distribution charts per rank.
 
 Output of this step is saved in the folder:
-**5.2_Drawing_Champion_Composition_Loss**
+**`5.2_Drawing_Champion_Composition_Loss`**
 
 **`5.3_Drawing Champion Composition_win vs lose.py`**
 Combines the top 5 winning and top 5 losing compositions
@@ -272,7 +272,7 @@ inside each bar, providing a direct visual comparison of
 the most frequently winning and losing compositions.
 
 Output of this step is saved in the folder:
-**5.3_Drawing Champion Composition_Winning_vs_Losing_+_percentages**
+**`5.3_Drawing Champion Composition_Winning_vs_Losing_+_percentages`**
 
 **`5.4_Drawing_Tables_Avg_of_Averages.py`**
 Generates a formatted Excel workbook with one worksheet
@@ -284,7 +284,7 @@ Values in red indicate the most pronounced win versus
 loss differences.
 
 Output of this step is saved in the folder:
-**5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores**
+**`5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores`**
 
 
 ---
@@ -305,7 +305,7 @@ team block of the Master Timeline file carry consistent
 team-level values.
 
 Output of this step is saved in the file:
-**6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv**
+**`6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv`**
 
 ---
 
@@ -326,7 +326,7 @@ normalisation scale of negative 0.64 to positive 0.64
 to support direct cross-rank comparison.
 
 Output of this step is saved in the folder:
-**7_Heatmaps_RankComparison**
+**`7_Heatmaps_RankComparison`**
 
 ---
 
@@ -349,7 +349,7 @@ stratified by rank and composition without requiring
 re-merging from the Master Match Resume file.
 
 Output of this step is saved in the folder:
-**8_Kills Events Data Enriched**
+**`8_Kills Events Data Enriched`**
 
 ---
 
