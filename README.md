@@ -151,7 +151,6 @@ match that does not have exactly 10 player rows, ensuring
 every retained match has complete data for both teams of
 five players. Saves a log file listing all removed match
 identifiers and their row counts.
-
 Output of this step is saved in the file:
 **`1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv`**
 
