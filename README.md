@@ -90,28 +90,9 @@ on Zenodo:
 
 The Zenodo deposit contains two zipped folders:
 
-[Final Output Data]() includes the final output files, which are generated as a result of the complete data processing pipeline presented in this work using the codes of this Git repository.  
+**Final Output Data** includes the final output files, which are generated as a result of the complete data processing pipeline presented in this work using the codes of this Git repository.  
 
-Whether on the other end, [LoL Base and Enriched Data]() contains input datasets and step-by-step all data processed in one single folder. 
-
-This Zenodo deposit also contains the following files in the respective separate sub-folders:
-
-| File and Folder | Description |
-|-----------------|-------------|
-| Master Match Resume file [Folder](https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational match-level file containing all raw match data as collected from the Riot API, before any filtering or enrichment |
-| Master Timeline file [Folder](https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content) | The foundational per-minute positional file containing player X-Y map coordinates, lane assignments, and movement data across match duration for all matches before any filtering or enrichment |
-| Master Match Resume — Filter 1 [Folder](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content)| Master Match Resume file after removing matches with fewer than 10 player rows, reducing the dataset from 141,262 to 126,157 matches |
-| Master Match Resume — Filter 2 [Folder](https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)| Filter 1 output after further removing matches where fewer than 3 players had valid rank data, reducing the dataset from 126,157 to 56,398 rank-assignable matches |
-| Master Match Resume — Enriched 1 [Folder](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Filter 2 output enriched with assigned rank per match, champion composition unique identifiers per team, and team-level average scores for all five performance metrics (CVS, PS, TM, RS, SS) |
-| Master Match Resume — Enriched 2 [Folder](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)| Enriched 1 output further enriched with rank-level win and loss benchmark average scores per composition, enabling direct win versus loss comparison within the file |
-| Rank-wise Composition Win-Loss files (x9) [Folder](https://zenodo.org/api/records/20429836/draft/files/4_Filter_1_RankWise_ALL_Compositions_WinLoss.zip/content)| One CSV per rank containing all observed champion compositions with their win and loss counts and total match frequencies |
-| Composition-level Average Score files (x9) [Folder](https://zenodo.org/api/records/20429836/draft/files/4_Filter_2_Composition_With_Average_Scores.zip/content)| One CSV per rank containing win and loss average metric scores per composition, derived from the Enriched Master Match Resume files |
-| Feature Analysis Tables [Folder](https://zenodo.org/api/records/20429836/draft/files/5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores.zip/content)| Formatted Excel workbook with one sheet per rank showing win and loss match counts alongside average and percentage values for all five performance metrics for the top 5 unique identifiers per rank |
-| Master Timeline — Enriched [Folder](https://zenodo.org/api/records/20429836/draft/files/6_Join.zip/content)| Master Timeline file joined with the Enriched Master Match Resume file, containing per-minute player positions enriched with assigned rank, unique identifier, and average metric scores for all 56,398 rank-assigned matches |
-| Event files (x6) [Folder](https://zenodo.org/api/records/20429836/draft/files/0_Filter.zip/content)| Timestamped champion kills, building kills, elite monster kills, special kills, and associated damage records with X-Y coordinates, stored in the Kills Events Data folder |
-| Enriched event files (x6) [Folder](https://zenodo.org/api/records/20429836/draft/files/8_Kills%20Events%20Data%20Enriched.zip/content)| Event files enriched with assigned ranks, champion composition unique identifiers, behaviour metrics, and match duration from the Enriched Master Match Resume file |
-| Heatmap figures [Folder](https://zenodo.org/api/records/20429836/draft/files/7_Heatmaps_RankComparison.zip/content)| Rank-versus-rank spatial positioning heatmaps for Jungle and Utility roles across early, mid, and late game phases of Challenger vs Gold, Grandmaster vs Platinum, and Master vs Emerald |
-| Analysis figures [Folder1](https://zenodo.org/api/records/20429836/draft/files/5.1_Drawing_Champion_Composition_Win.zip/content) [Folder2](https://zenodo.org/api/records/20429836/draft/files/5.2_Drawing_Champion_Composition_Loss.zip/content) [Folder3](https://zenodo.org/api/records/20429836/draft/files/5.3_Drawing%20Champion%20Composition_Winning_vs_Losing_+_percentages.zip/content) | Win and loss composition charts and win-versus-loss comparison plots per rank |
+Whether on the other end, **LoL Base and Enriched Data** contains input datasets and step-by-step all data processed in the subfolders. 
 
 To use this code, download the data files from Zenodo
 and place them in the correct input paths as specified
@@ -170,7 +151,8 @@ match that does not have exactly 10 player rows, ensuring
 every retained match has complete data for both teams of
 five players. Saves a log file listing all removed match
 identifiers and their row counts.
-Output of this step is saved in the subfolder "1_Filter_1" in the folder [](https://zenodo.org/api/records/20429836/draft/files/1_Filter_1.zip/content) (all subfolders associated with the outputs of the next all scripts are also under the same parent folder).
+Output of this step is saved in the file:
+1_Filter_1/Masterfile_Match_Resume_withPingVisionMovementRank_Filtered.csv
 
 > The raw kills event CSV files used in later stages are
 > stored in a subfolder named **Kills Events Data** within
@@ -187,7 +169,8 @@ rows and retains only those matches where the combined
 total of players across both teams with valid rank, level,
 and adjusted points data is at least 3. Saves retained
 matches as a CSV and their row ranges as a text file.
-Output is saved in [2_Filter_1](https://zenodo.org/api/records/20429836/draft/files/2_Filter_1.zip/content)
+Output of this step is saved in the file:
+2_Filter_1/Matches_with_at_least_3_ranks_per_match.csv
 
 **`3_Rank_Composition_and_Team_Level_Average_Scores_Assignment.py`**
 Performs three operations in sequence on each team block
@@ -211,7 +194,8 @@ of 10 rows in the Master Match Resume file:
   players in each team block and broadcasts the result
   across all five rows of that team.
 
-Output is saved in [3_Filter_1](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)
+Output of this step is saved in the file:
+3_Filter_1/MasterFile_Match_Resume_with_Assigned_Ranks_and_Team_Averages_Filled.csv 
 
 ---
 
@@ -225,7 +209,8 @@ identifier by alphabetically sorting champion type
 abbreviations for each team. Saves one CSV file per rank
 containing all composition win and loss frequencies,
 forming the input for all downstream analysis scripts.
-Output is saved in [4_Filter_1_RankWise_ALL_Compositions_WinLoss](https://zenodo.org/api/records/20429836/draft/files/4_Filter_1_RankWise_ALL_Compositions_WinLoss.zip/content)
+Output of this step is saved in the file:
+4_Filter_1_RankWise_ALL_Compositions_WinLoss/***_ALL_compositions_win_loss.csv (has the rank name at the place of ***)
 
 ---
 
@@ -238,7 +223,8 @@ metrics: Composite Vision Score, Ping Score, Total
 Movement, Rotation Score, and Split Score. Saves one
 CSV per rank with win and loss average columns side by
 side, sorted by win frequency in descending order.
-Output is saved in [4_Filter_2_Composition_With_Average_Scores](https://zenodo.org/api/records/20429836/draft/files/4_Filter_2_Composition_With_Average_Scores.zip/content)
+Output of this step is saved in the file:
+4_Filter_2_Composition_With_Average_Scores/***_composition_score_averages.csv (has the rank name at the place of ***) 
 
 **`4.3_Assign_Rank_Level_Average_Scores_to_Master_File.py`**
 Joins the rank-level composition average scores back onto
@@ -248,7 +234,8 @@ Each team block receives only the columns corresponding
 to its outcome, leaving the opposing suffix columns as
 null, enabling direct win versus loss benchmark
 comparison within the Master Match Resume file.
-Output is saved in [3_Filter_1](https://zenodo.org/api/records/20429836/draft/files/3_Filter_1.zip/content)
+Output of this step is saved in the file:
+3_Filter_1/MasterFile_Match_Resume_Updated_with_Rank_Level_Average_Scores_Filled.csv 
 
 ---
 
@@ -261,13 +248,15 @@ a stacked champion type bar chart showing composition
 counts, an absolute win rate chart, and a win share
 distribution chart showing each composition's percentage
 of total wins.
-Output is saved in [5.1_Drawing_Champion_Composition_Win](https://zenodo.org/api/records/20429836/draft/files/5.1_Drawing_Champion_Composition_Win.zip/content)
+Output of this step is saved in the folder:
+5.1_Drawing_Champion_Composition_Win
 
 **`5.2_Drawing Champion Composition_Losing.py`**
 Same as 5.1 but for the top 10 losing compositions,
 producing stacked champion type bar, absolute loss rate,
 and loss share distribution charts per rank.
-Output is saved in [5.2_Drawing_Champion_Composition_Loss](https://zenodo.org/api/records/20429836/draft/files/5.2_Drawing_Champion_Composition_Loss.zip/content)
+Output of this step is saved in the folder:
+5.2_Drawing_Champion_Composition_Loss
 
 **`5.3_Drawing Champion Composition_win vs lose.py`**
 Combines the top 5 winning and top 5 losing compositions
@@ -275,7 +264,8 @@ per rank into a single side-by-side grouped bar chart.
 Match counts and win or loss percentages are annotated
 inside each bar, providing a direct visual comparison of
 the most frequently winning and losing compositions.
-Output is saved in [5.3_Drawing Champion Composition_Winning_vs_Losing_+_percentages](https://zenodo.org/api/records/20429836/draft/files/5.3_Drawing%20Champion%20Composition_Winning_vs_Losing_+_percentages.zip/content)
+Output of this step is saved in the folder:
+5.3_Drawing Champion Composition_Winning_vs_Losing_+_percentages
 
 **`5.4_Drawing_Tables_Avg_of_Averages.py`**
 Generates a formatted Excel workbook with one worksheet
@@ -285,7 +275,9 @@ alongside average and percentage values for all five
 performance metrics for both winning and losing teams.
 Values in red indicate the most pronounced win versus
 loss differences.
-Output is saved in [5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores](https://zenodo.org/api/records/20429836/draft/files/5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores.zip/content)
+Output of this step is saved in the folder:
+5.4_Drawing_Ranked_Tables_of_UID_Wise_Average_Scores
+
 
 ---
 
@@ -303,7 +295,8 @@ serves as the Team 1 anchor and participant identifier 6
 serves as the Team 2 anchor, ensuring all rows in each
 team block of the Master Timeline file carry consistent
 team-level values.
-Output is saved in [6_Join](https://zenodo.org/api/records/20429836/draft/files/6_Join.zip/content)
+Output of this step is saved in the file:
+6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv
 
 ---
 
@@ -322,7 +315,8 @@ minutes), mid (11 to 20 minutes), and late (21 or more
 minutes) game phases. Difference maps use a fixed
 normalisation scale of negative 0.64 to positive 0.64
 to support direct cross-rank comparison.
-Output is saved in [7_Heatmaps_RankComparison](https://zenodo.org/api/records/20429836/draft/files/7_Heatmaps_RankComparison.zip/content)
+Output of this step is saved in the folder:
+7_Heatmaps_RankComparison
 
 ---
 
@@ -343,7 +337,8 @@ for convenience. Enriched files are saved to a dedicated
 output folder, enabling event-level analyses that are
 stratified by rank and composition without requiring
 re-merging from the Master Match Resume file.
-Output is saved in [8_Kills Events Data Enriched](https://zenodo.org/api/records/20429836/draft/files/8_Kills%20Events%20Data%20Enriched.zip/content)
+Output of this step is saved in the folder:
+8_Kills Events Data Enriched  
 
 ---
 
