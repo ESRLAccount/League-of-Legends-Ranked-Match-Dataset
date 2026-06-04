@@ -26,8 +26,8 @@ lookup_avg_cols = [
     "Avg_SplitScore_Win",           "Avg_SplitScore_Lose",
 ]
 
-# New column names in master file (Tier_ prefix)
-master_avg_cols = [f"Tier_{c}" for c in lookup_avg_cols]
+# New column names in master file (Rank_ prefix)
+master_avg_cols = [f"Rank_{c}" for c in lookup_avg_cols]
 
 all_avg_dfs = []
 for fname in os.listdir(avg_folder):
@@ -57,9 +57,9 @@ for col in master_avg_cols:
 # Pre-cache column positions
 col_positions = {col: df.columns.get_loc(col) for col in master_avg_cols}
 
-# ASSIGN TIER BASED AVG SCORES PER TEAM BLOCK
-# Win team  → fills Tier_*_Win columns only (Tier_*_Lose stays NaN)
-# Loss team → fills Tier_*_Lose columns only (Tier_*_Win stays NaN)
+# ASSIGN RANK BASED AVG SCORES PER TEAM BLOCK
+# Win team  → fills Rank_*_Win columns only (Rank_*_Lose stays NaN)
+# Loss team → fills Rank_*_Lose columns only (Rank_*_Win stays NaN)
 print("\nAssigning avg scores to each team block...")
 
 num_rows    = len(df)
