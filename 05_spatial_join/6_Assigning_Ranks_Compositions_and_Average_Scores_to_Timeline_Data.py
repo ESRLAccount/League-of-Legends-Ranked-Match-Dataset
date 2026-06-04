@@ -27,11 +27,11 @@ cols_to_merge = [
     "Team_Avg_Movement",
     "Team_Avg_RotationScore",
     "Team_Avg_SplitScore",
-    "Tier_Avg_CompositVisionScore_Win",  "Tier_Avg_CompositVisionScore_Lose",
-    "Tier_Avg_PingScore_Win",            "Tier_Avg_PingScore_Lose",
-    "Tier_Avg_Movement_Win",             "Tier_Avg_Movement_Lose",
-    "Tier_Avg_RotationScore_Win",        "Tier_Avg_RotationScore_Lose",
-    "Tier_Avg_SplitScore_Win",           "Tier_Avg_SplitScore_Lose",
+    "Rank_Avg_CompositVisionScore_Win",  "Rank_Avg_CompositVisionScore_Lose",
+    "Rank_Avg_PingScore_Win",            "Rank_Avg_PingScore_Lose",
+    "Rank_Avg_Movement_Win",             "Rank_Avg_Movement_Lose",
+    "Rank_Avg_RotationScore_Win",        "Rank_Avg_RotationScore_Lose",
+    "Rank_Avg_SplitScore_Win",           "Rank_Avg_SplitScore_Lose",
 ]
 
 # Columns to propagate via anchor correction (participantId 1 → Team1, 6 → Team2)
@@ -43,11 +43,11 @@ anchor_cols = [
     "Team_Avg_Movement",
     "Team_Avg_RotationScore",
     "Team_Avg_SplitScore",
-    "Tier_Avg_CompositVisionScore_Win",  "Tier_Avg_CompositVisionScore_Lose",
-    "Tier_Avg_PingScore_Win",            "Tier_Avg_PingScore_Lose",
-    "Tier_Avg_Movement_Win",             "Tier_Avg_Movement_Lose",
-    "Tier_Avg_RotationScore_Win",        "Tier_Avg_RotationScore_Lose",
-    "Tier_Avg_SplitScore_Win",           "Tier_Avg_SplitScore_Lose",
+    "Rank_Avg_CompositVisionScore_Win",  "Rank_Avg_CompositVisionScore_Lose",
+    "Rank_Avg_PingScore_Win",            "Rank_Avg_PingScore_Lose",
+    "Rank_Avg_Movement_Win",             "Rank_Avg_Movement_Lose",
+    "Rank_Avg_RotationScore_Win",        "Rank_Avg_RotationScore_Lose",
+    "Rank_Avg_SplitScore_Win",           "Rank_Avg_SplitScore_Lose",
 ]
 
 # --- STEP 1 — Load master file and rename matchId → match_id ---
