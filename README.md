@@ -90,9 +90,9 @@ on Zenodo:
 
 The Zenodo deposit contains two zipped folders:
 
-**Final Output Data** includes the final output files, which are generated as a result of the complete data processing pipeline presented in this work using the codes of this Git repository.  
+[Final Output Data](https://zenodo.org/api/records/20429836/draft/files/LoL%20Final%20Output%20Datasets.zip/content) includes the final output files, which are generated as a result of the complete data processing pipeline presented in this work using the codes of this Git repository.  
 
-Whether on the other end, **LoL Base and Enriched Data** contains input datasets and step-by-step all data processed in the subfolders. 
+Whether on the other end, [LoL Base and Enriched Data](https://zenodo.org/api/records/20429836/draft/files/LoL%20Step%20Wise%20Processed%20Datasets.zip/content) contains input datasets and step-by-step all data processed in the subfolders. 
 
 To use this code, download the data files from Zenodo
 and place them in the correct input paths as specified
