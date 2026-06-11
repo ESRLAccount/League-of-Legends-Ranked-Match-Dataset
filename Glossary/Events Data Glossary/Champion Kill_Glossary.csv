@@ -1,0 +1,26 @@
+Field,Description
+gameDuration,Total duration of the match in seconds
+timestamp,Game time in milliseconds at which the champion kill occurred
+type,Event type identifier; fixed value CHAMPION_KILL
+killerId,Participant ID (1-10) of the player who secured the kill; 0 if attributed to environmental damage
+positionx,X map coordinate of the kill location
+positiony,Y map coordinate of the kill location
+assistingParticipantIds1-7,Participant IDs of players who assisted in the kill; up to seven assist slots; empty if no assist recorded
+bounty,Gold bounty awarded to the killer for the kill
+killStreakLength,Number of consecutive kills the killer had accumulated at the time of this kill
+shutdownBounty,Additional gold awarded if the victim had an active shutdown bounty; 0 if no shutdown was active
+victimId,Participant ID (1-10) of the player who was killed
+matchId,Unique match identifier as assigned by the Riot Games API
+Phase,"Game phase at the time of the kill (1 = Early, 2 = Mid, 3 = Late)"
+participantId,"Participant ID (1-10) of the killer, used as the enrichment join key"
+ChampionType,"Role-based champion class of the killer (e.g., Slayer, Mage, Marksman, Fighter, Controller, Tank)"
+PingScore,Individual ping score of the killer derived from in-game ping action counts
+CompositVisionScore,Individual composite vision score of the killer aggregating vision-related actions
+movement,Total movement distance covered by the killer across the match
+RotationScore,Individual rotation score of the killer reflecting cross-lane movement behaviour
+splitscore,Individual split score of the killer reflecting solo lane pressure behaviour
+TeamAvgPingScore,Average ping score across all five players on the killer's team
+TeamAvgCompositVisionScore,Average composite vision score across all five players on the killer's team
+TeamAvgMovement,Average total movement across all five players on the killer's team
+TeamAvgRotationScore,Average rotation score across all five players on the killer's team
+TeamAvgSplitScore,Average split score across all five players on the killer's team

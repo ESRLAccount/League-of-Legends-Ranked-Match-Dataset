@@ -1,0 +1,38 @@
+Field,Description
+gameDuration,Total duration of the match in seconds
+timestamp,Game time in milliseconds at which the elite monster kill occurred
+type,Event type identifier; fixed value ELITE_MONSTER_KILL for all rows in this table
+killerId,Participant ID (1–10) of the champion credited with killing the elite monster
+position_x,X map coordinate of the elite monster kill location
+position_y,Y map coordinate of the elite monster kill location
+assistingParticipantIds_1,Participant ID of the first assisting champion on the killer's team; empty if no assist is recorded for this slot
+bounty,Objective bounty gold value associated with this elite monster kill; 0 if no bounty applied
+assistingParticipantIds_2,Participant ID of the second assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_3,Participant ID of the third assisting champion on the killer's team; empty if no assist is recorded for this slot
+killerTeamId,"Numeric team identifier of the killer's team (100 = blue side, 200 = red side)"
+monsterSubType,"Specific elite monster variant when applicable (e.g., WATER_DRAGON, AIR_DRAGON, CHEMTECH_DRAGON, HEXTECH_DRAGON); empty when not applicable"
+monsterType,"High-level elite monster type (e.g., DRAGON, BARON_NASHOR, RIFTHERALD)"
+assistingParticipantIds_4,Participant ID of the fourth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_5,Participant ID of the fifth assisting champion on the killer's team; empty if no assist is recorded for this slot
+matchId,Unique match identifier as assigned by the Riot Games API
+Phase,"Game phase at the time of the elite monster kill (1 = Early, 2 = Mid, 3 = Late)"
+assistingParticipantIds_6,Participant ID of the sixth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_7,Participant ID of the seventh assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_8,Participant ID of the eighth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_9,Participant ID of the ninth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_10,Participant ID of the tenth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_11,Participant ID of the eleventh assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_12,Participant ID of the twelfth assisting champion on the killer's team; empty if no assist is recorded for this slot
+assistingParticipantIds_13,Participant ID of the thirteenth assisting champion on the killer's team; empty if no assist is recorded for this slot
+participantId,"Participant ID (1–10) of the killer, used as the enrichment join key"
+ChampionType,"Role-based champion class of the killer (e.g., Slayer, Mage, Marksman, Fighter, Controller, Tank)"
+PingScore,Individual ping score of the killer derived from in-game ping action counts over the match
+CompositVisionScore,Individual composite vision score of the killer aggregating vision-related actions over the match
+movement,Total movement distance covered by the killer across the match
+RotationScore,Individual rotation score of the killer reflecting cross-lane movement behaviour
+split_score,Individual split score of the killer reflecting solo lane pressure behaviour
+Team_Avg_PingScore,Average ping score across all five players on the killer's team in this match
+Team_Avg_CompositVisionScore,Average composite vision score across all five players on the killer's team in this match
+Team_Avg_Movement,Average total movement distance across all five players on the killer's team in this match
+Team_Avg_RotationScore,Average rotation score across all five players on the killer's team in this match
+Team_Avg_SplitScore,Average split score across all five players on the killer's team in this match

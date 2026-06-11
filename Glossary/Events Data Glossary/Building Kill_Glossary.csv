@@ -1,0 +1,25 @@
+Field,Description
+gameDuration,Total duration of the match in seconds
+timestamp,Game time in milliseconds at which the building was destroyed
+type,Event type identifier; fixed value BUILDING_KILL
+killerId,Participant ID (1-10) of the player who dealt the killing blow; 0 if attributed to minions
+laneType,"Lane in which the destroyed building was located (TOP_LANE, MID_LANE, BOT_LANE)"
+positionx,X map coordinate of the destroyed building
+positiony,Y map coordinate of the destroyed building
+teamId,"Team ID of the team that destroyed the building (100 = Blue side, 200 = Red side)"
+bounty,Gold bounty awarded for the building destruction; 0 for most standard structures
+buildingType,Type of building destroyed (TOWER_BUILDING or INHIBITOR_BUILDING)
+towerType,"Sub-type of tower destroyed (OUTER_TURRET, INNER_TURRET, BASE_TURRET, NEXUS_TURRET); empty for inhibitors"
+matchId,Unique match identifier as assigned by the Riot Games API
+participantId,"Participant ID (1-10) of the killer, used as the enrichment join key"
+ChampionType,"Role-based champion class of the killing participant (e.g., Slayer, Mage, Marksman, Fighter, Controller, Tank)"
+PingScore,Individual ping score of the killing participant
+CompositVisionScore,Individual composite vision score of the killing participant
+movement,Total movement distance covered by the killing participant across the match
+RotationScore,Individual rotation score of the killing participant
+splitscore,Individual split score of the killing participant
+TeamAvgPingScore,Average ping score across all five players on the killing participant's team
+TeamAvgCompositVisionScore,Average composite vision score across all five players on the killing participant's team
+TeamAvgMovement,Average total movement across all five players on the killing participant's team
+TeamAvgRotationScore,Average rotation score across all five players on the killing participant's team
+TeamAvgSplitScore,Average split score across all five players on the killing participant's team

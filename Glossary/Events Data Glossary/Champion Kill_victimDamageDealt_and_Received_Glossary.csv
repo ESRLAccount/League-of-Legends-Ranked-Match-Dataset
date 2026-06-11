@@ -1,0 +1,26 @@
+Field,Description
+gameDuration,Total duration of the match in seconds
+timestamp,Game time in milliseconds at which this damage instance was recorded
+basic,"Boolean flag indicating whether the damage came from a basic attack (True) or from a non-basic source such as abilities, items, or effects (False)"
+magicDamage,Amount of magic damage applied to the target by this single damage instance
+name,In?game champion name associated with the participantId for this damage instance
+participantId,Participant ID (1–10) of the champion associated with this damage instance; used as a join key to participant?level features
+physicalDamage,Amount of physical damage applied to the target by this single damage instance
+spellName,"Internal Riot spell identifier for the ability, item, or effect that caused the damage (for example aatroxq, namiw, ignite); empty when not attributable to a specific spell"
+spellSlot,Numeric slot index of the spell or effect that generated the damage (for example 0–3 for Q/W/E/R or context?specific slots); ?1 when not applicable
+trueDamage,Amount of true damage applied to the target by this single damage instance
+type,Categorical damage event type label; in this dataset typically fixed to OTHER and used as an event classifier
+p_idx,Internal player index field used during preprocessing to distinguish players or to support ordering of damage records within a match
+matchId,Unique match identifier as assigned by the Riot Games API
+Phase,"Game phase at the time of the damage event (1 = Early, 2 = Mid, 3 = Late)"
+ChampionType,"Role?based champion class of the participant in this damage instance (for example Slayer, Mage, Marksman, Fighter, Controller, Tank)"
+PingScore,Individual ping score of the participant derived from in?game ping action counts over the match
+CompositVisionScore,Individual composite vision score of the participant aggregating all vision?related actions over the match
+movement,Total movement distance covered by the participant across the match
+RotationScore,Individual rotation score of the participant reflecting cross?lane movement behaviour
+split_score,Individual split score of the participant reflecting solo lane pressure behaviour
+Team_Avg_PingScore,Average ping score across all five players on the participant's team in this match
+Team_Avg_CompositVisionScore,Average composite vision score across all five players on the participant's team in this match
+Team_Avg_Movement,Average total movement distance across all five players on the participant's team in this match
+Team_Avg_RotationScore,Average rotation score across all five players on the participant's team in this match
+Team_Avg_SplitScore,Average split score across all five players on the participant's team in this match
