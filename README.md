@@ -51,6 +51,16 @@ LoL-Ranked-Match-Dataset/
 ├── 07_enriching_event_files/
 │ └── 8.1_Enriching_kills_events_files.py
 │
+├── Glossary/
+│ ├── Events Data Glossary/
+│ │ ├── Building Kill_Glossary.csv
+│ │ ├── Champion Kill_Glossary.csv
+│ │ ├── Champion Kill_victimDamageDealt_and_Received_Glossary.csv
+│ │ ├── Champion_Special_Kill_Glossary.csv
+│ │ └── Elite_Monster_Kill_Glossary.csv
+│ ├── Enriched Master Match Resume_Glossary.csv
+│ └── Enriched Master Match Timeline_Glossary.csv
+│
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -341,6 +351,24 @@ Output of this step is saved in the folder:
 
 ---
 
+## Glossary
+
+The `Glossary/` folder contains field-level descriptions for all output files produced by this pipeline. These descriptions are provided as CSV files for machine readability and are also published as part of the dataset documentation on Zenodo.
+
+| File | Description |
+|------|-------------|
+| `Enriched Master Match Resume_Glossary.csv` | Field descriptions for all columns in the enriched match resume master file |
+| `Enriched Master Match Timeline_Glossary.csv` | Field descriptions for all columns in the enriched match timeline master file |
+| `Events Data Glossary/Building Kill_Glossary.csv` | Field descriptions for the building kill event file |
+| `Events Data Glossary/Champion Kill_Glossary.csv` | Field descriptions for the champion kill event file |
+| `Events Data Glossary/Champion Kill_victimDamageDealt_and_Received_Glossary.csv` | Field descriptions for the victim damage dealt and received event files |
+| `Events Data Glossary/Champion_Special_Kill_Glossary.csv` | Field descriptions for the champion special kill event file |
+| `Events Data Glossary/Elite_Monster_Kill_Glossary.csv` | Field descriptions for the elite monster kill event file |
+
+Each glossary file contains two columns: the field name and a plain-language description of its content, data type, and any relevant value encodings. Users are advised to consult the relevant glossary file before working with any output dataset.
+
+---
+
 ## Citation
 
 If you use this code or dataset in your research,
@@ -365,4 +393,4 @@ please cite both the paper and the dataset:
 ## Contact
 
 For questions regarding the code or dataset, please
-contact: [bilal.majeed@ul.ie](mailto:bilal.majeed@ul.ie)
+contact: [bilal.majeed@ul.ie](mailto:bilal.majeed@ul.ie) or [bilalmajeedrehmani@gmail.com](mailto:bilalmajeedrehmani@gmail.com)
