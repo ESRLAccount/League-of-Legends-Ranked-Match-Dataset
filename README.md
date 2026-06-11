@@ -334,7 +334,12 @@ Output of this step is saved in the folder:
 **`8.1_Enriching_kills_events_files.py`**
 Enriches each of the six kill event CSV files from the
 Kills Events Data folder with contextual information from
-the Master Match Resume file. For each event file, the
+the Master Match Resume file. Only events whose match 
+identifier and participant identifier have a corresponding 
+entry in the Master Match Resume file are retained in the 
+output; events from matches that did not pass the earlier 
+filtering pipeline are discarded, which results in a 
+significant reduction in file size. For each event file, the
 script performs a chunked merge using match identifier
 and participant identifier (or killer identifier where
 available) to join assigned rank, champion type, unique
