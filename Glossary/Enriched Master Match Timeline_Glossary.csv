@@ -1,0 +1,39 @@
+Column Name,Description
+Unnamed 0.1,"Auto-generated row index from pandas export, no analytical value"
+matchid,"Unique identifier for each League of Legends match on the EUW1 server (e.g., EUW16745886238)"
+participantId,"Player identifier within a match, ranging from 1 to 10 (1-5 for Team 1, 6-10 for Team 2)"
+Unnamed 0,Secondary auto-generated row index from the timeline data - no analytical value
+positionx,"X-coordinate of the player's position on the game map at the recorded minute, on a scale of approximately 0 to 15000"
+positiony,"Y-coordinate of the player's position on the game map at the recorded minute, on a scale of approximately 0 to 15000"
+role,"Role label assigned to the player by the Riot API (e.g., SOLO, DUO, NONE, CARRY, SUPPORT)"
+teamId,"Identifier for the team (100 = Blue side, 200 = Red side)"
+teamPosition,"Lane or role position of the player as determined by the Riot API (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY)"
+win,"Boolean indicating whether the player's team won the match (True = Win, False = Loss)"
+individualPosition,"Player's specific position as determined by in-game behaviour (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY)"
+lane,The primary lane the player was assigned to during the match
+time,Timestamp of the positional record in minutes from match start
+Phase,"Game phase category derived from time: 1 = Early (0-10 min), 2 = Mid (11-20 min), 3 = Late (21+ min)"
+assignedrank,Deterministic rank assigned to the match using the most frequent rank among players with tie-breaking rules (Iron to Challenger)
+ChampionType,"Champion gameplay class mapped from the League of Legends Wiki (Controller, Fighter, Mage, Marksman, Slayer, Specialist, Tank)"
+PingScore,"Derived individual player metric: average of five ping type counts (onMyWayPings, commandPings, enemyMissingPings, assistMePings, getBackPings) divided by five"
+CompositVisionScore,"Derived individual player metric: average of VisionScore, WardPlaced, VisionWardsBought, and EnemyVisionPings divided by four"
+movement,Derived individual player metric: total map traversal distance covered by the player during the match
+RotationScore,"Derived individual player metric: product of the mean of consecutive positional distances from base and the angle between positional snapshots, measuring tactical lane reassignment frequency"
+splitscore,Derived individual player metric: mean pairwise distance from the player to each of their four teammates at each recorded time point
+UniqueIdentifier,"Canonical team composition identifier encoded as alphabetically sorted two-letter champion type abbreviations (e.g., CtFtMgMnSr)"
+winsinglevalue,"Team-level win outcome propagated to all five players in the team block (True = Win, False = Loss)"
+TeamAvgPingScore,Mean PingScore across all five players in the team block
+TeamAvgCompositVisionScore,Mean CompositVisionScore across all five players in the team block
+TeamAvgMovement,Mean movement score across all five players in the team block
+TeamAvgRotationScore,Mean RotationScore across all five players in the team block
+TeamAvgSplitScore,Mean splitscore across all five players in the team block
+RankAvgCompositVisionScoreWin,Rank-level benchmark mean CompositVisionScore for winning teams with this UID at this rank
+RankAvgCompositVisionScoreLose,Rank-level benchmark mean CompositVisionScore for losing teams with this UID at this rank
+RankAvgPingScoreWin,Rank-level benchmark mean PingScore for winning teams with this UID at this rank
+RankAvgPingScoreLose,Rank-level benchmark mean PingScore for losing teams with this UID at this rank
+RankAvgMovementWin,Rank-level benchmark mean movement score for winning teams with this UID at this rank
+RankAvgMovementLose,Rank-level benchmark mean movement score for losing teams with this UID at this rank
+RankAvgRotationScoreWin,Rank-level benchmark mean RotationScore for winning teams with this UID at this rank
+RankAvgRotationScoreLose,Rank-level benchmark mean RotationScore for losing teams with this UID at this rank
+RankAvgSplitScoreWin,Rank-level benchmark mean splitscore for winning teams with this UID at this rank
+RankAvgSplitScoreLose,Rank-level benchmark mean splitscore for losing teams with this UID at this rank
