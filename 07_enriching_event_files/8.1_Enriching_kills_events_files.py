@@ -42,10 +42,10 @@ def find_column(columns, candidates):
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 if not os.path.isfile(MASTER_FILE):
-    print(f"❌ Master file not found: {MASTER_FILE}")
+    print(f" Master file not found: {MASTER_FILE}")
     sys.exit(1)
 
-print("🔄 Reading master file...")
+print(" Reading master file...")
 master_df = pd.read_csv(MASTER_FILE)
 
 # Columns to merge: matchId + participantId + behaviour metrics + gameDuration
@@ -58,12 +58,12 @@ if game_col is None:
 
 needed_cols = ["matchId", "participantId", game_col] + \
               list(master_df.columns[133:139]) + \
-              list(master_df.columns[145:154])
+              list(master_df.columns[142:150])
 
 # Remove duplicates while preserving order
 needed_cols = list(dict.fromkeys(needed_cols))
 master_df   = master_df[needed_cols]
-print(f"✅ Master reduced to {master_df.shape[1]} columns (includes '{game_col}')")
+print(f" Master reduced to {master_df.shape[1]} columns (includes '{game_col}')")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # PROCESS EVENT FILES
@@ -74,7 +74,7 @@ event_files = [
 ]
 
 if not event_files:
-    print(f"⚠️  No matching event files found in {EVENT_FOLDER}")
+    print(f" No matching event files found in {EVENT_FOLDER}")
     sys.exit(0)
 
 print(f"\n{'='*60}")
@@ -85,7 +85,7 @@ for fname in event_files:
     fpath   = os.path.join(EVENT_FOLDER, fname)
     outpath = os.path.join(OUTPUT_FOLDER, f"enriched_{fname}")
 
-    print(f"\n🔄 Processing: {fname}")
+    print(f"\n Processing: {fname}")
 
     if os.path.exists(outpath):
         os.remove(outpath)
@@ -102,7 +102,7 @@ for fname in event_files:
                 # "victimId" if "victimId" in chunk.columns else None  # ← uncomment if needed
             )
             if join_key is None:
-                print(f"⚠️  Skipped {fname} (no killerId or participantId column)")
+                print(f" Skipped {fname} (no killerId or participantId column)")
                 break
 
             # Merge all columns (behaviour metrics + gameDuration) in one step
@@ -127,12 +127,12 @@ for fname in event_files:
             merged.to_csv(outpath, index=False, mode="a", header=(chunk_idx == 0))
             chunk_idx  += 1
             total_rows += len(merged)
-            print(f"   ✅ Chunk {chunk_idx}: {len(merged)} rows written")
+            print(f"   Chunk {chunk_idx}: {len(merged)} rows written")
 
     except Exception as e:
-        print(f"⚠️  Error processing {fname}: {e}")
+        print(f" Error processing {fname}: {e}")
         continue
 
-    print(f"✅ Done: {outpath} | Total rows: {total_rows}")
+    print(f" Done: {outpath} | Total rows: {total_rows}")
 
-print(f"\n🎯 All done! Enriched files saved to: {OUTPUT_FOLDER}")
+print(f"\n All done! Enriched files saved to: {OUTPUT_FOLDER}")
