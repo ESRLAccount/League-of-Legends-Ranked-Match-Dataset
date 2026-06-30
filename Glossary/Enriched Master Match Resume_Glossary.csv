@@ -141,9 +141,9 @@ splitscore,Derived individual player metric: mean pairwise distance from the pla
 adjustedPoints,"Total League Points of the player adjusted to a continuous scale across all divisions, used for rank assignment tie-breaking"
 level,"The rank division level of the player (I, II, III, or IV)"
 rank,"The rank tier of the player at the time of the match (e.g., DIAMOND, MASTER, EMERALD)"
-assignedrank,Deterministic rank assigned to the entire match using the most frequent rank among players with division and adjustedPoints tie-breaking
+assigned_rank,Deterministic rank assigned to the entire match using the most frequent rank among players with division and adjustedPoints tie-breaking
 UniqueIdentifier,"Canonical team composition identifier encoded as alphabetically sorted two-letter champion type abbreviations (e.g., CtFtMgMnSr)"
-winsinglevalue,"Team-level win outcome propagated across all five player rows of the team block (True = Win, False = Loss)"
+win_single_value,"Team-level win outcome propagated across all five player rows of the team block (True = Win, False = Loss)"
 TeamAvgPingScore,Mean PingScore across all five players in the team block
 TeamAvgCompositVisionScore,Mean CompositVisionScore across all five players in the team block
 TeamAvgMovement,Mean movement score across all five players in the team block

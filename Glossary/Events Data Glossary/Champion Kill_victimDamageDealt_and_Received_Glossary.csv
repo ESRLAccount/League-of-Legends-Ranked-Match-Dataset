@@ -14,13 +14,6 @@ p_idx,Internal player index field used during preprocessing to distinguish playe
 matchId,Unique match identifier as assigned by the Riot Games API
 Phase,"Game phase at the time of the damage event (1 = Early, 2 = Mid, 3 = Late)"
 ChampionType,"Role?based champion class of the participant in this damage instance (for example Slayer, Mage, Marksman, Fighter, Controller, Tank)"
-PingScore,Individual ping score of the participant derived from in?game ping action counts over the match
-CompositVisionScore,Individual composite vision score of the participant aggregating all vision?related actions over the match
-movement,Total movement distance covered by the participant across the match
-RotationScore,Individual rotation score of the participant reflecting cross?lane movement behaviour
-split_score,Individual split score of the participant reflecting solo lane pressure behaviour
-Team_Avg_PingScore,Average ping score across all five players on the participant's team in this match
-Team_Avg_CompositVisionScore,Average composite vision score across all five players on the participant's team in this match
-Team_Avg_Movement,Average total movement distance across all five players on the participant's team in this match
-Team_Avg_RotationScore,Average rotation score across all five players on the participant's team in this match
-Team_Avg_SplitScore,Average split score across all five players on the participant's team in this match
+assigned_rank,Deterministic rank assigned to the entire match using the most frequent rank among players with division and adjustedPoints tie-breaking
+UniqueIdentifier,"Canonical team composition identifier encoded as alphabetically sorted two-letter champion type abbreviations (e.g., CtFtMgMnSr)"
+win_single_value,"Team-level win outcome propagated across all five player rows of the team block (True = Win, False = Loss)"
