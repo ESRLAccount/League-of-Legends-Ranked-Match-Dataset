@@ -34,7 +34,10 @@ EXPECTED_SHAPE = {
 RANK_COL = "assigned_rank"
 UNIQUE_ID_COL = "Unique_Identifier"
 CHUNKSIZE = 500_000
-REPORT_FILE = "validation_report_stage1_shape_schema.txt"
+
+REPORT_FOLDER = "../9_validation_reports"
+os.makedirs(REPORT_FOLDER, exist_ok=True)
+REPORT_FILE = os.path.join(REPORT_FOLDER, "validation_report_stage1_shape_schema.txt")
 
 REQUIRED_COLS_RESUME = ["matchId", "participantId", RANK_COL, UNIQUE_ID_COL]
 REQUIRED_COLS_TIMELINE = ["match_id", "participantId", RANK_COL, UNIQUE_ID_COL]
