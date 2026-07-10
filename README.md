@@ -369,18 +369,18 @@ Output of this step is saved in the folder:
 **`9.1_Completeness_and_Schema Check.py`**
 Verifies that the Master Match Resume, Master Timeline, and all six Kills Events files match their expected row and column counts and contain every required identity and derived column. Processes the Timeline file in chunks to determine its shape without loading the entire file into memory. Writes a pass/warning/issue summary to a dedicated report file.
 Output of this step is saved in the folder:
-**`9_validation_reports`**
+**`9_Validation_Reports`**
 
 
 **`9.2_MissingInvalid Values_and_Duplicates.py`**
 Scans the Master Match Resume, Master Timeline, and all six Kills Events files for missing values in identity columns, string-based NA literals (for example "NA", "null", "n/a"), out-of-range values in key numeric fields (participant identifier, killer identifier, victim identifier, game duration, timestamp, time), and fully duplicated rows. Reports affected match and participant identifiers for every flagged issue. Processes the Timeline file in chunks to keep memory usage low.
 Output of this step is saved in the folder:
-**`9_validation_reports`**
+**`9_Validation_Reports`**
 
 **`9.3_Derived Metrics_and_Role Assignment.py`**
 Cross-checks derived fields, specifically champion type, assigned rank, unique identifier, and single-value win indicator, in the Master Timeline and Kills Events files against the Master Match Resume file, using a sampled join on match and participant identifiers. Reports the count and location of any mismatched values, confirming that role assignments and derived identifiers remain consistent across all files.
 Output of this step is saved in the folder:
-**`9_validation_reports`**
+**`9_Validation_Reports`**
 
 ---
 
