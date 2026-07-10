@@ -24,7 +24,7 @@ KILLS_EVENTS = {
 TIMELINE_TIME_COL = "time"
 CHUNKSIZE = 500_000
 
-REPORT_FOLDER = "../9_validation_reports"
+REPORT_FOLDER = "../9_Validation_Reports"
 os.makedirs(REPORT_FOLDER, exist_ok=True)
 REPORT_FILE = os.path.join(REPORT_FOLDER, "validation_report_stage2_missing_invalid_duplicates.txt")
 
