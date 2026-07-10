@@ -51,6 +51,11 @@ LoL-Ranked-Match-Dataset/
 ├── 07_enriching_event_files/
 │ └── 8.1_Enriching_kills_events_files.py
 │
+├── 08_Validation/
+│ ├── 9.1_Completeness_and_Schema Check.py
+│ ├── 9.2_MissingInvalid Values_and_Duplicates.py
+│ └── 9.3_Derived Metrics_and_Role Assignment.py
+│
 ├── Glossary/
 │ ├── Events Data Glossary/
 │ │ ├── Building Kill_Glossary.csv
@@ -86,6 +91,9 @@ The scripts must be run strictly in the following order:
 | 12 | `05_spatial_join/6_...` | Joins per-minute timeline positional data with the master file |
 | 13 | `06_heatmaps/7.1_...` | Generates rank-versus-rank spatial heatmaps for Jungle and Utility roles |
 | 14 | `07_enriching_event_files/8.1_...` | Enriches kills event files with ranks, unique identifiers, behaviour metrics, and match duration from the enriched master resume file |
+| 15 | `08_Validation/9.1_...` | Verifies that each dataset file has the expected number of rows/columns and contains all required identity and derived columns |
+| 16 | `08_Validation/9.2_...` |  Scans all files for missing/null values in identity columns, string-based NA literals, out-of-range domain values, and true duplicate rows |
+| 17 | `08_Validation/9.3_...` |  Cross-checks derived fields in the Timeline and Kills Events files against the Resume file to confirm correct role and identifier |
 
 ---
 
@@ -353,6 +361,26 @@ stratified by rank and composition without requiring
 re-merging from the Master Match Resume file.
 Output of this step is saved in the folder:
 **`8_Kills Events Data Enriched`**
+
+---
+
+### 08_validation
+
+**`9.1_Completeness_and_Schema Check.py`**
+Verifies that the Master Match Resume, Master Timeline, and all six Kills Events files match their expected row and column counts and contain every required identity and derived column. Processes the Timeline file in chunks to determine its shape without loading the entire file into memory. Writes a pass/warning/issue summary to a dedicated report file.
+Output of this step is saved in the folder:
+**`9_validation_reports`**
+
+
+**`9.2_MissingInvalid Values_and_Duplicates.py`**
+Scans the Master Match Resume, Master Timeline, and all six Kills Events files for missing values in identity columns, string-based NA literals (for example "NA", "null", "n/a"), out-of-range values in key numeric fields (participant identifier, killer identifier, victim identifier, game duration, timestamp, time), and fully duplicated rows. Reports affected match and participant identifiers for every flagged issue. Processes the Timeline file in chunks to keep memory usage low.
+Output of this step is saved in the folder:
+**`9_validation_reports`**
+
+**`9.3_Derived Metrics_and_Role Assignment.py`**
+Cross-checks derived fields, specifically champion type, assigned rank, unique identifier, and single-value win indicator, in the Master Timeline and Kills Events files against the Master Match Resume file, using a sampled join on match and participant identifiers. Reports the count and location of any mismatched values, confirming that role assignments and derived identifiers remain consistent across all files.
+Output of this step is saved in the folder:
+**`9_validation_reports`**
 
 ---
 
