@@ -1,3 +1,5 @@
+import matplotlib
+matplotlib.use("Agg")
 
 import os
 import numpy as np
@@ -156,6 +158,16 @@ def generate_heatmaps(
                 uid_a = slice_a[slice_a["Unique_Identifier"].astype(str) == uid]
                 uid_b = slice_b[slice_b["Unique_Identifier"].astype(str) == uid]
 
+                matches_a = uid_a["match_id"].drop_duplicates()
+                matches_b = uid_b["match_id"].drop_duplicates()
+                target = min(len(matches_a), len(matches_b))
+
+                if target > 0:
+                    sampled_a_ids = matches_a.sample(target, random_state=42)
+                    sampled_b_ids = matches_b.sample(target, random_state=42)
+                    uid_a = uid_a[uid_a["match_id"].isin(sampled_a_ids)]
+                    uid_b = uid_b[uid_b["match_id"].isin(sampled_b_ids)]
+
                 phases = {
                     "Early": (
                         uid_a[uid_a["time"] <= 10],
@@ -262,7 +274,7 @@ def generate_heatmaps(
 
 
 generate_heatmaps(
-    match_data_path  = "../6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv",
-    rank_folder_path = "../4_Filter_1_RankWise_ALL_Compositions_WinLoss",
-    output_folder    = "../7_Heatmaps_RankComparison"
+    match_data_path  = "../../6_Join/Masterfile_MatchTimeline_Enriched_With_Ranks_UID_and_Average_Scores.csv",
+    rank_folder_path = "../../4_Filter_1_RankWise_ALL_Compositions_WinLoss",
+    output_folder    = "../../7_Heatmaps_RankComparison"
 )
