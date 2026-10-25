@@ -89,7 +89,7 @@ The scripts must be run strictly in the following order:
 | 10 | `04_analysis/5.3_...` | Generates top 5 win versus loss side-by-side comparison plots per rank |
 | 11 | `04_analysis/5.4_...` | Generates formatted Excel tables of top 5 unique identifier average scores per rank |
 | 12 | `05_spatial_join/6_...` | Joins per-minute timeline positional data with the master file |
-| 13 | `06_heatmaps/7.1_...` | Generates rank-versus-rank spatial heatmaps for Jungle and Utility roles |
+| 13 | `06_heatmaps/7.1_...` | Generates balanced rank-versus-rank spatial heatmaps for Jungle and Utility roles |
 | 14 | `07_enriching_event_files/8.1_...` | Enriches kills event files with ranks, unique identifiers, behaviour metrics, and match duration from the enriched master resume file |
 | 15 | `08_Validation/9.1_...` | Verifies that each dataset file has the expected number of rows/columns and contains all required identity and derived columns |
 | 16 | `08_Validation/9.2_...` |  Scans all files for missing/null values in identity columns, string-based NA literals, out-of-range domain values, and true duplicate rows |
@@ -324,8 +324,9 @@ Generates kernel density estimation spatial heatmaps
 comparing player positioning across rank pairs for the
 Jungle and Utility roles separately, using the enriched
 Master Timeline file as input. Covers three rank pairs:
-Challenger versus Gold, Master versus Emerald, and
-Grandmaster versus Platinum. For each pair and each of
+A balanced number of matches of Challenger versus Gold, 
+Master versus Emerald, and Grandmaster versus Platinum. 
+For each pair and each of
 the top 3 unique identifiers, produces winner density,
 loser density, and difference maps across early (0 to 10
 minutes), mid (11 to 20 minutes), and late (21 or more
